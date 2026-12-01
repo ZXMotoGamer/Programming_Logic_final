@@ -1,8 +1,10 @@
 """
 Assignment: Finale project
 date:11/22/2026 - //2026
-File: pitstop_auto1.0.py
+File: pitstop_auto0.02.py
 """
+
+import psa_functions
 
 SERVICES = ("Standard oil change", "Syn-blend oil change", "Full-syn oil change")
 OIL_WEIGHT = ("10w30", "5w30", "5w20")
@@ -13,12 +15,12 @@ ADD_ONS = (
     "Tire rotation",
     "Wheel alignment",
 )
-SYSTEM_MENU = "1. New Work Order\n2. Customer information\n3. Customer history\n4. Quit"
 
 customer_info = {}
 
 
 def main():
+    main_menu()
     pass
 
 

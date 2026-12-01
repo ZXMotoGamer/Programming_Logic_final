@@ -55,7 +55,7 @@ Enter vehicle license plate: <license plate>
 confirm info (y/n)
 edit - display menu 1. cust name 2. cust address 3. cust phone number 4. vehicle year 5. vehicle make 6. vehicle model 7. license plate 
 Generate customer id
-**write to customer info file, make customers phone number their profile id/key**
+**write to customer info file, make customers id a key**
 
 Customer info:
 display menu 1. search customer 2. update customer 3. delete customer 4. quit
