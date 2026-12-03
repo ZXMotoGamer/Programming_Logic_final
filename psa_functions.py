@@ -2,22 +2,28 @@
 Functions
 """
 
-SYSTEM_MAIN_MENU = (
-    "1. New Work Order\n2. Customer information\n3. Customer history\n4. Quit"
-)
+import os
+
+SYSTEM_MAIN_MENU = "\n\t\tPitstop Auto\n\n1. New Work Order\n2. Customer information\n3. Customer history\n4. Quit"
+
+
+def clear_screen():
+    os.system("cls" if os.name == "nt" else "clear")
 
 
 def main_menu():
     while True:
         print(SYSTEM_MAIN_MENU)
         try:
-            main_menu_choice = int(input("Menu option entry: ").strip())
+            main_menu_choice = int(input("\nMenu option: ").strip())
             if main_menu_choice not in (1, 2, 3, 4):
-                print("Invalid menu option, please enter a menu option.")
+                clear_screen()
+                print("\nInvalid menu option, please enter a menu option.")
             else:
                 return main_menu_choice
         except ValueError:
-            print("Invalid entry, please enter a number.")
+            clear_screen()
+            print("\nInvalid entry, please enter a number.")
 
 
 def make_new_work_order():

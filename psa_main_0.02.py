@@ -20,8 +20,7 @@ customer_info = {}
 
 
 def main():
-    main_menu()
-    pass
+    psa_functions.main_menu()
 
 
 main()
