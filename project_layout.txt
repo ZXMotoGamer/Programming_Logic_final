@@ -31,7 +31,7 @@ Customer history - print/delete
 Quit
 
 New work order:
-display menu 1. new customer 2. search customer 3. quit
+display menu: 1. new customer 2. search customer 3. quit
 1. new customer add (append) customer
 2. search customer via phone number (is found) continue
 3. quit - return to main menu
@@ -61,7 +61,7 @@ Customer info:
 display menu 1. search customer 2. update customer 3. delete customer 4. quit
 1. search customer
 display customer profile
-2. search customer
+2. Update customer
 display menu for what to change example: name, address, phone number, vehicle, quit
 update info
 3. display info
