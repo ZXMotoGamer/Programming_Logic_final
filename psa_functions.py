@@ -2,9 +2,18 @@
 Functions
 """
 
+import json
 import os
 
 SYSTEM_MAIN_MENU = "\n\t\tPitstop Auto\n\n1. New Work Order\n2. Customer information\n3. Customer history\n4. Quit"
+
+
+def load_json(filename):
+    try:
+        with open(filename, "r") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 
 def clear_screen():
@@ -26,7 +35,7 @@ def main_menu():
             print("\nInvalid entry, please enter a number.")
 
 
-def make_new_work_order():
+def make_work_order():
     # Todo: produce a ticket/service invoice from customer service requests.
     pass
 
@@ -57,43 +66,85 @@ def edit_customer_info(customer_record):
             )
             match (edit_menu_choice):
                 case 1:
-                    customer_name = input("Customer name: ").strip().upper()
-                    customer_record[0] = customer_name
+                    while True:
+                        customer_name = input("Customer name: ").strip().upper()
+                        if not customer_name:
+                            print("\nName is required")
+                        else:
+                            customer_record[0] = customer_name
+                            break
 
                 case 2:
-                    customer_address = input("Customer address: ").strip().upper()
-                    customer_record[1] = customer_address
+                    while True:
+                        customer_address = input("Customer address: ").strip().upper()
+                        if not customer_address:
+                            print("\nAddress is required")
+                        else:
+                            customer_record[1] = customer_address
+                            break
 
                 case 3:
-                    customer_phone_number = input("Customer phone number: ").strip()
-                    customer_record[2] = customer_phone_number
+                    while True:
+                        customer_phone_number = (
+                            input("Customer phone number: ")
+                            .strip()
+                            .replace("-", "")
+                            .replace(" ", "")
+                            .replace("(", "")
+                            .replace(")", "")
+                        )
+                        if not customer_phone_number.isdigit():
+                            print("\nA phone number is required")
+                        else:
+                            customer_record[2] = customer_phone_number
+                            break
 
                 case 4:
-                    customer_vehicle_year = (
-                        input("Customer vehicle year: ").strip().upper()
-                    )
-                    customer_record[3] = customer_vehicle_year
+                    while True:
+                        customer_vehicle_year = (
+                            input("Customer vehicle year: ").strip().upper()
+                        )
+                        if not customer_vehicle_year.isdigit():
+                            print("\nVehicle year is required")
+                        else:
+                            customer_record[3] = customer_vehicle_year
+                            break
 
                 case 5:
-                    customer_vehicle_make = (
-                        input("Customer vehicle make: ").strip().upper()
-                    )
-                    customer_record[4] = customer_vehicle_make
+                    while True:
+                        customer_vehicle_make = (
+                            input("Customer vehicle make: ").strip().upper()
+                        )
+                        if not customer_vehicle_make:
+                            print("\nVehicle make is required")
+                        else:
+                            customer_record[4] = customer_vehicle_make
+                            break
 
                 case 6:
-                    customer_vehicle_model = (
-                        input("Customer vehicle model: ").strip().upper()
-                    )
-                    customer_record[5] = customer_vehicle_model
+                    while True:
+                        customer_vehicle_model = (
+                            input("Customer vehicle model: ").strip().upper()
+                        )
+                        if not customer_vehicle_model:
+                            print("\nVehicle model is required")
+                        else:
+                            customer_record[5] = customer_vehicle_model
+                            break
 
                 case 7:
-                    customer_license_plate = (
-                        input("Customer license plate: ").strip().upper()
-                    )
-                    customer_record[6] = customer_license_plate
+                    while True:
+                        customer_license_plate = (
+                            input("Customer license plate: ").strip().upper()
+                        )
+                        if not customer_license_plate:
+                            print("\nVehicle license plate is required")
+                        else:
+                            customer_record[6] = customer_license_plate
+                            break
 
                 case 8:
-                    return
+                    break
 
                 case _:
                     print("\nA number must be entered from the provided options")
@@ -104,16 +155,58 @@ def edit_customer_info(customer_record):
             acknowledge_error = input("\nPress enter to continue. ")
 
 
-def add_new_customer():
+def add_new_customer(customer_info):
     # Todo: ask customer for all relevant info for system archives.
     clear_screen()
-    new_customer_name = input("Customer name: ").strip().upper()
-    new_customer_address = input("Customer address: ").strip().upper()
-    new_customer_phone_number = input("Customer phone number: ").strip()
-    new_customer_vehicle_year = input("Customer vehicle year: ").strip().upper()
-    new_customer_vehicle_make = input("Customer vehicle make: ").strip().upper()
-    new_customer_vehicle_model = input("Customer vehicle model: ").strip().upper()
-    new_customer_license_plate = input("Customer license plate: ").strip().upper()
+    while True:
+        new_customer_name = input("Customer name: ").strip().upper()
+        if not new_customer_name:
+            print("\nName is required")
+        else:
+            break
+    while True:
+        new_customer_address = input("\nCustomer address: ").strip().upper()
+        if not new_customer_address:
+            print("\nAddress is required")
+        else:
+            break
+    while True:
+        new_customer_phone_number = (
+            input("\nCustomer phone number: ")
+            .strip()
+            .replace("-", "")
+            .replace(" ", "")
+            .replace("(", "")
+            .replace(")", "")
+        )
+        if not new_customer_phone_number.isdigit():
+            print("\nA phone number is required")
+        else:
+            break
+    while True:
+        new_customer_vehicle_year = input("Customer vehicle year: ").strip()
+        if not new_customer_vehicle_year.isdigit():
+            print("\nVehicle year is required")
+        else:
+            break
+    while True:
+        new_customer_vehicle_make = input("Customer vehicle make: ").strip().upper()
+        if not new_customer_vehicle_make:
+            print("\nVehicle make is required")
+        else:
+            break
+    while True:
+        new_customer_vehicle_model = input("Customer vehicle model: ").strip().upper()
+        if not new_customer_vehicle_model:
+            print("\nVehicle model is required")
+        else:
+            break
+    while True:
+        new_customer_license_plate = input("Customer license plate: ").strip().upper()
+        if not new_customer_license_plate:
+            print("\nVehicle license plate is required")
+        else:
+            break
     new_customer_info = [
         new_customer_name,
         new_customer_address,
@@ -138,14 +231,92 @@ def add_new_customer():
             edit_customer_info(new_customer_info)
         else:
             break
+    highest_number = 0
+    for cust_id in customer_info:
+        current_number = int(cust_id.split("-")[1])
+        if current_number > highest_number:
+            highest_number = current_number
+    new_customer_id = f"CUST-{highest_number + 1:04d}"
+    customer_info[new_customer_id] = new_customer_info
+    with open("customer_information.json", "w") as file:
+        json.dump(customer_info, file, indent=2)
+    clear_screen()
+    print(f"New customer added: {new_customer_id}")
+    acknowledge = input("\nPress enter to continue. ")
 
 
-def update_customer_info():
-    # Todo: change old customer info to new correct info.
-    pass
+def search_customer_info(customer_info):
+    search_running = True
+    while search_running:
+        clear_screen()
+        try:
+            user_search = int(input("1. Search\n2. Back\n\n").strip())
+        except ValueError:
+            clear_screen()
+            print("\nA number must be entered from the provided options")
+            acknowledge = input("\nPress enter to continue. ")
+            continue
+
+        if user_search not in (1, 2):
+            clear_screen()
+            print("\nA number must be entered from the provided options")
+            acknowledge = input("\nPress enter to continue. ")
+            continue
+        elif user_search == 2:
+            return None, None
+
+        while True:
+            clear_screen()
+            customer_search = (
+                input("Enter phone number: ")
+                .strip()
+                .replace("-", "")
+                .replace(" ", "")
+                .replace("(", "")
+                .replace(")", "")
+            )
+
+            found = False
+            for cust_id, cust_data in customer_info.items():
+                if cust_data[2] == customer_search:
+                    return cust_id, cust_data
+            if not found:
+                print("Customer not found")
+                acknowledge = input("\nPress enter to continue. ")
+
+            while True:
+                back_to_search_menu = (
+                    input("Continue searching (Yes/No) ").strip().upper()
+                )
+                if back_to_search_menu == "YES":
+                    break
+                elif back_to_search_menu == "NO":
+                    search_running = False
+                    break
+                else:
+                    print('\nPlease enter "Yes" or "No"')
+                    acknowledge = input("\nPress enter to continue. ")
+
+            if not search_running:
+                break
+
+    return None, None
 
 
-def lookup_customer_history():
+def display_customer_info(cust_id, cust_data):
+    print(
+        f"\nCustomer ID: {cust_id}"
+        f"\nName: {cust_data[0]}"
+        f"\nAddress: {cust_data[1]}"
+        f"\nPhone number: {cust_data[2]}"
+        f"\nVehicle year: {cust_data[3]}"
+        f"\nVehicle make: {cust_data[4]}"
+        f"\nVehicle model: {cust_data[5]}"
+        f"\nLicense plate: {cust_data[6]}"
+    )
+
+
+def display_customer_history():
     # Todo: search for customer archived history.
     pass
 
@@ -157,9 +328,5 @@ def calculate_price():
 
 def display_invoice():
     # Todo: display invoice/services mark up for customer.
-    pass
-
-
-def archive_invoice():
-    # Todo: save invoice/service mark up for customer history
+    # Todo: Archive/Save invoice to invoices JSON file.
     pass

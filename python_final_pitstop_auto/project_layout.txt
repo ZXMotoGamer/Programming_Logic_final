@@ -1,0 +1,97 @@
+Project Document: Pitstop Auto
+
+System Parameters
+Employee will use this system to help the customer with what service they need. It will provide service options and oil spec options. There will also be add-on products.
+
+CONSTANTS
+
+Services:
+Standard oil change - $39.95
+Syn-blend oil change - $54.95
+Full-syn oil change - $69.95
+
+Oil weight:
+10w30
+5w30
+5w20
+
+Add-ons:
+Air filter - $24.95
+Cabin air filter – $29.95
+Wiper blades - $44.00
+Tire rotation - $20.00
+Wheel alignment - $129.95
+
+Terminal interaction
+
+System menu:
+New work order
+Customer info - search/update/delete
+Customer history - search/delete
+Quit
+
+New work order:
+display menu: 1. new customer 2. search customer 3. quit
+1. new customer add (append) customer
+2. search customer via phone number (is found) continue
+3. quit - return to main menu
+Make work order
+confirm work order: confirm, edit, quit
+confirm - continue
+edit - display menu 1. service = new 2. oil weight = new 3. add-on = new
+quit - back to main menu
+display invoice
+archive invoice
+Return to menu
+
+Add new customer info:
+Enter customer name: <customer name>
+Enter customer address: <street address>
+Enter customer phone number: <phone number>
+Enter vehicle year: 2021
+Enter vehicle make: kia
+Enter vehicle model: rio
+Enter vehicle license plate: <license plate>
+confirm info (y/n)
+edit - display menu 1. cust name 2. cust address 3. cust phone number 4. vehicle year 5. vehicle make 6. vehicle model 7. license plate 
+Generate customer id
+**write to customer info file, make customers id a key**
+
+Customer info:
+display menu 1. search customer 2. update customer 3. delete customer 4. quit
+1. search customer
+display customer profile
+2. Update customer
+display menu for what to change example: name, address, phone number, vehicle, quit
+update info
+3. display info
+confirm deletion
+delete customer
+continue
+
+Customer history:
+display menu 1. Search 2. delete customer history 3. Quit
+1. Search customer via phone number
+display history
+2. Search customer via phone number
+display history
+confirm deletion of history (y/n)
+continue
+3. quit return to main menu
+
+Quit:
+end program
+
+Human readable receipt:
+Customer: <customer name>
+Address: <street address>
+Vehicle: 2021, kia, rio
+License plate: <license plate>
+Service: full-syn oil change
+Add-ons: wiper blades
+Total price:  $113.95
+
+System history
+
+Computer readable dictionary:
+cust-id = {timestamp, <customer name>, <street address>, (phone number), 2021, kia, rio, <license plate>, full-syn oil change, wiper blades, 113.95}

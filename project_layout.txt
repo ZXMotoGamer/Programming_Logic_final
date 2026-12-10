@@ -26,8 +26,8 @@ Terminal interaction
 
 System menu:
 New work order
-Customer info - update/delete
-Customer history - print/delete
+Customer info - search/update/delete
+Customer history - search/delete
 Quit
 
 New work order:
